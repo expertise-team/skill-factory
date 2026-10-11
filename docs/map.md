@@ -48,6 +48,7 @@ skill-factory/
     │   ├── align/
     │   ├── c4-diagrams/
     │   ├── collaborative-design/
+    │   ├── databricks-etl-architecture/
     │   ├── event-modeling/
     │   └── hexagonal-architecture/
     ├── learning/
