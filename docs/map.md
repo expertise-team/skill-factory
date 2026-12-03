@@ -55,7 +55,8 @@ skill-factory/
     │   └── socratic-learning/
     ├── practices/
     │   ├── growing-outside-in-systems/
-    │   ├── refactoring/
+    │   ├── pyspark-dataframe-functions/
+    │   ├── refactoring/             # references/pyspark.md: run-time check per refactor
     │   ├── refinement-loop/
     │   └── small-steps/                # draft, no SKILL.md yet
     ├── ai/
