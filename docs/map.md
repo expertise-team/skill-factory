@@ -54,6 +54,7 @@ skill-factory/
     ├── learning/
     │   └── socratic-learning/
     ├── practices/
+    │   ├── ept-wrapup/
     │   ├── growing-outside-in-systems/
     │   ├── pyspark-dataframe-functions/
     │   ├── refactoring/             # references/pyspark.md: run-time check per refactor
