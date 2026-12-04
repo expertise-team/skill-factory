@@ -20,10 +20,12 @@ Three documents come out of this, kept apart:
 Agree with the user, before writing any prose:
 - **Audience**: who must be persuaded (e.g. buying centres, not the dev team). Everything is written from their side.
 - **Core questions**: the handful of questions the product answers for them, in their words ("How much should I order?"). These are the vision's pillars; each gets a section.
+- **Purpose**: one or two sentences on why the product exists, in terms of the people it helps. Everything else follows from it.
 - **Horizon**: one year in the story, 3–5 years out. A range belongs only in the framing note. Too near reads unrealistic to the people who know the delivery; too far stops inspiring.
 - **One customer quote** that pictures the outcome from the end customer's side, if the user has one.
+- **Trends and constants**: the outside changes the vision rides on (labour, customer behaviour, competitors, technology as context), and what will still be true at the horizon (ownership, contracts, central functions). These calibrate how fast the story may move; they come from the user, who knows the market.
 
-Done when the user has confirmed audience, every question and the year.
+Done when the user has confirmed audience, purpose, every question, the year, and the trends and constants.
 
 ## 2. Interview, one question at a time
 
@@ -47,8 +49,8 @@ Done when every paragraph passes the sort and every moved sentence is a note in 
 ## 4. Write the one-pager
 
 In this order, one printed page:
-1. The quote.
-2. Today and the horizon year, one short paragraph each, across all questions.
+1. The quote, then the purpose.
+2. Today and the horizon year, one short paragraph each, across all questions; the horizon paragraph names the trends it rides on.
 3. **A day in <year>**: one scene with the main user (a morning, a decision), showing several questions working together, ending on what they now do with the time won. Mark the scene as yours for the user to check.
 4. The core questions as headings or bold lead-ins with one sentence each, no more.
 5. Why it matters: for the end customer, for the business, for the people.
@@ -65,6 +67,8 @@ Read the whole of both documents and check each item; fix, then read again:
 - **Repetition**: one meaning in one place.
 - **Actor consistency**: one name per actor, one grammatical subject style (the product, not alternately "we").
 - **Means and internal problems** that slipped through step 3.
+- **Ambition**: every future sentence should be out of reach within a year. One the team could ship in months (an interface, a report) is a milestone: lift it to the outcome it serves ("no store runs out, whichever supplier"), and move the milestone to the strategy.
+- **Self-disruption**: at least one future makes part of today's product or the audience's current work obsolete. If none does, ask the user what should.
 - **Prose**: full sentences in the document's language. Anti-examples, all rewritten in the session that produced this skill:
   - a bold label, a colon and a fragment list in place of sentences;
   - slogan headings ("Six questions, one system", "One team");
@@ -77,3 +81,5 @@ Done when a full read finds nothing on the list.
 ## 6. Spread
 
 Recommend, in this order: written feedback from one friendly, engaged customer (with two or three concrete questions: do you recognise today, is the scene believable, what would read badly); then present it in person to the wider audience; send the one-pager afterwards as a leave-behind. Remove internal pointers (ticket links, tool names, draft notes) from anything that leaves the house.
+
+After that, the vision is *evangelized*, not delivered: tell the user to bring it back at every customer meeting and to answer doubts early. Feedback changes the appendix and the strategy freely; the purpose and the horizon picture change only when the user decides the destination itself was wrong.
