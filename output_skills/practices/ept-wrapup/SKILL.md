@@ -1,6 +1,6 @@
 ---
 name: ept-wrapup
-description: "EPT wrap-up: books measured hours (real time × 1.25, ceil), commits and pushes the work, comments on the YouTrack step issue and closes it when done. Use when an EPT step or task is finished, the day's work on one ends, or hours go on an EPT issue."
+description: "EPT wrap-up: books measured hours (real time × 1.25, ceil), commits and pushes the work, comments on the YouTrack step issue and closes it when done. Use when an EPT step or task is finished, the day's work on one ends, or hours go on an EPT or PM (Product Management) issue."
 ---
 
 # EPT wrap-up
@@ -9,6 +9,9 @@ STARTER_CHARACTER = ✅
 
 Closes work on an EPT project step (YouTrack project `EPT`, one issue per step under a milestone), or checkpoints it
 at the end of a day. The time table is shown before anything is logged.
+
+The same steps apply to PM (Product Management) cards, with two differences: PM has no `Verified` state, so no State
+is changed (the user pulls cards), and the user's own time (a meeting, a visit) is logged × 1, not × 1.25.
 
 ## 1. Measure the time
 
