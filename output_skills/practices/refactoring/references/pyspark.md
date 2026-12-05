@@ -25,4 +25,6 @@ also compares test run times; the code rules are in the `pyspark-dataframe-funct
    `pyspark-dataframe-functions` §1–2: a frame reused or joined back, a `withColumn` loop, a temp view read twice,
    a schema read in a loop. Try another shape; if the slower one is the right design, ask the user and take a new
    baseline.
+   A slowdown on a refactor that cannot change the plan (comments, names) is the machine: retake the baseline on
+   HEAD under the same load (`git stash` → baseline → `git stash pop` → current) instead of reverting.
 5. **Final evaluation:** the whole suite once; report the narrow set's total before and after.
