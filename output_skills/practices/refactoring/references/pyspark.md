@@ -18,7 +18,8 @@ also compares test run times; the code rules are in the `pyspark-dataframe-funct
 
 1. **Baseline:** run the set twice, keep the second (the first warms up) as `baseline.xml`.
 2. Each refactor: run the set to `current.xml`, then
-   `python3 <this skill>/scripts/compare_durations.py baseline.xml current.xml`.
+   `python3 <this skill>/scripts/compare_durations.py baseline.xml current.xml`. It exits 1 on a slower or failed
+   test: gate the commit on that exit code, and don't pipe its output (`| tail` hides the code without `pipefail`).
 3. **Green and no test slower than +30 % and +3 s** → commit (`- r …`). Keep the baseline, so a slow drift over
    many commits shows.
 4. **Over the threshold** → run once more (noise); still over → revert and check the change against
