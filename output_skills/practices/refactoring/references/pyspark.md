@@ -24,8 +24,42 @@ also compares test run times; the code rules are in the `pyspark-dataframe-funct
    many commits shows.
 4. **Over the threshold** → run once more (noise); still over → revert and check the change against
    `pyspark-dataframe-functions` §1–2: a frame reused or joined back, a `withColumn` loop, a temp view read twice,
-   a schema read in a loop. Try another shape; if the slower one is the right design, ask the user and take a new
-   baseline.
+   a schema read in a loop. Cause not obvious → [Find the cause](#find-the-cause). Try another
+   shape; if the slower one is the right design, ask the user and take a new baseline.
    A slowdown on a refactor that cannot change the plan (comments, names) is the machine: retake the baseline on
    HEAD under the same load (`git stash` → baseline → `git stash pop` → current) instead of reverting.
 5. **Final evaluation:** the whole suite once; report the narrow set's total before and after.
+
+## Find the cause
+
+Only for a slowdown that step 4 confirmed; the gate stays the test times. Measure in the mode the tests use:
+classic analyses incrementally, Connect analyses the whole tree on every request.
+
+1. **Which phase?** Per output frame on Connect, time `df.schema` (analysis), `explain` (+ optimisation and physical
+   planning) and `collect` (+ execution). Classic: `df._jdf.queryExecution().tracker().phases()`. On Databricks,
+   `system.query.history` splits `compilation_duration_ms` from `execution_duration_ms`.
+2. **Duplicated plan?** Count how often the main source table appears in the analysed plan
+   (`SubqueryAlias <table>`), before and after the refactor.
+3. **Which optimizer rule?** `RuleExecutor.resetMetrics()`, run the query, `RuleExecutor.dumpTimeSpent()`, via py4j:
+   `SparkContext._active_spark_context._jvm.org.apache.spark.sql.catalyst.rules.RuleExecutor`. Works on classic and
+   on a Connect server this Python process started (`remote("local[*]")`), not on a remote one.
+   `spark.sql.planChangeLog.level=WARN` (+ `planChangeLog.rules`) shows what the rule rewrites; a JVM profiler
+   on the driver shows the hot method.
+4. **Confirm** with a small synthetic query (10, 20, 40 chained steps) before rewriting production code around it.
+
+Then shrink the most-reused input first: every later step reads it again. Re-measure before touching those steps.
+
+## Costly shapes beyond the skill's §1–2
+
+- **Several subsets of one input, recombined** (union, semi/anti joins between them): compute one flag column per
+  row in a single pass, then filter once per output.
+- **One error frame per check on the chain so far** (`errors_i = valid_{i-1} anti ref_i`): k checks copy the input
+  k times. Cheap only while the input's plan is small.
+- **Own aggregate joined back:** a window over the key avoids the second copy of the plan. The join never matches
+  null keys, the window groups them: set the window value to null where a key is null.
+- **Long chains of LEFT/INNER joins over local data:** in Spark 3.5 `OptimizeOneRowPlan` costs about 2^(joins)
+  (24 left joins 1.4 s, 26 took 5 s). LEFT SEMI/ANTI chains stay flat, so don't turn existence checks into left
+  joins with a found flag.
+- **Very deep plans:** the pyspark 3.5 Connect client renders the plan as text on every execute and hits Python's
+  recursion limit at a depth of about 247 (`df._plan.to_proto(client)`). Each `withColumn`, `drop` and `select`
+  adds a level: one `withColumns({...})` instead of several `withColumn`s.
