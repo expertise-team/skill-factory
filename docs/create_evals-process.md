@@ -12,7 +12,20 @@ This process covers two types of evaluation:
 
 ## Prerequisites
 
+Install the repository prerequisites listed in the [README](../README.md#prerequisites).
+
 Run `./update-docs` to fetch the latest skill-creator infrastructure. The eval scripts, grader agents, and HTML viewer all live in `docs/knowledge/anthropic-skill-creator/`.
+
+On Linux, install the tools the commands below call (Ubuntu package names):
+
+```bash
+sudo apt install python-is-python3 lsof curl
+```
+
+- `python-is-python3` provides the bare `python` the commands use. Without root, create a virtual environment with `uv venv` and activate it before you start the agent. Activating it from inside the agent does not last: each agent command runs in a fresh shell.
+- `lsof` lets the viewer replace an older instance on the same port, and the stop command in step 6 needs it. Without it, a relaunched viewer silently moves to a random port and the old one keeps running.
+- `curl` checks whether the viewer is still running (step 6).
+- Optional, desktop only: `xdg-utils` provides `xdg-open`, the Linux counterpart of `open` in step 8.
 
 ## Steps
 
@@ -100,7 +113,7 @@ ITER=$(scripts/next_iteration.py output_skills/{category}/{skill-name}-workspace
 - The task prompt
 - The output directory: `$ITER/eval-{ID}-{slug}/with_skill/run-{N}/outputs/`
 - Which outputs to save — name the deliverable the user cares about (e.g., "the final .dsl file", "the generated test suite"), so the agent saves the right thing instead of guessing
-- A request to save a transcript (every step, test, prediction, refactoring) to `transcript.md` in the run directory — the grader needs this
+- A request to save an action log to `transcript.md` in the run directory — the grader needs this. The log lists, in order and one line each, every file read, every tool call or command with its result, and every artifact the skill's workflow produces (test runs, stated predictions, refactorings). Ask for actions and observable results only, never for the agent's reasoning: wording like "every step you took and why" triggered the API's `[reasoning_extraction]` safeguard and killed every run before it wrote a file.
 - A request to save `metrics.json` (tool-call counts per tool, total steps, files created, errors encountered — schema in `docs/knowledge/anthropic-skill-creator/references/schemas.md`) and `user_notes.md` (anything the agent was uncertain about, worked around, or thinks needs human review) into the outputs directory. The grader reads both; without them, the benchmark's execution metrics stay empty.
 
 **Baseline runs**: Same task prompt but explicitly tell the agent NOT to read any skill files. Save to `$ITER/eval-{ID}-{slug}/without_skill/run-{N}/outputs/`. Request the same transcript, `metrics.json`, and `user_notes.md`.
@@ -244,7 +257,7 @@ Save the eval set to the workspace as a JSON array — this exact shape is what 
 
 1. Read the template at `docs/knowledge/anthropic-skill-creator/assets/eval_review.html`
 2. Replace `__EVAL_DATA_PLACEHOLDER__` with the JSON array (unquoted — it's a JS assignment), `__SKILL_NAME_PLACEHOLDER__` and `__SKILL_DESCRIPTION_PLACEHOLDER__` with the skill's name and current description
-3. Write to `playground/eval_review_{skill-name}.html` and `open` it
+3. Write to `playground/eval_review_{skill-name}.html` and `open` it (`xdg-open` on Linux). Without a desktop, give the user the file path instead
 4. The user edits queries, toggles should-trigger, adds/removes, then clicks "Export Eval Set" — the file lands in `~/Downloads/eval_set.json` (grab the most recent if there are duplicates like `eval_set (1).json`)
 
 **Run optimization**: The optimization loop splits queries 60% train / 40% held-out test, evaluates the current description (3 runs per query), proposes improvements using extended thinking, and iterates up to 5 times:
